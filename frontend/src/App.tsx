@@ -9,7 +9,7 @@ function dateLabel(value:string){return new Intl.DateTimeFormat("ru-RU",{day:"nu
 function priceLabel(value:number){return value===0?"Бесплатно":value.toLocaleString("ru-RU")+" ₽"}
 export default function App(){
  const [tab,setTab]=useState<Tab>("home"),[profile,setProfile]=useState<Profile>(emptyProfile),[games,setGames]=useState<Game[]>([]),[clubs,setClubs]=useState<Club[]>([]),[players,setPlayers]=useState<PublicUser[]>([]);
- const [selected,setSelected]=useState<Game|null>(null),[createOpen,setCreateOpen]=useState(false),[playersOpen,setPlayersOpen]=useState(false),[city,setCity]=useState(""),[kind,setKind]=useState(""),[playerCity,setPlayerCity]=useState("Москва"),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[notice,setNotice]=useState<Notice>(null);
+ const [clubFilter,setClubFilter]=useState<number|null>(null);\n const [selected,setSelected]=useState<Game|null>(null),[createOpen,setCreateOpen]=useState(false),[playersOpen,setPlayersOpen]=useState(false),[city,setCity]=useState(""),[kind,setKind]=useState(""),[playerCity,setPlayerCity]=useState("Москва"),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[notice,setNotice]=useState<Notice>(null);
  const refreshGames=useCallback(async()=>setGames(await api.games()),[]);
  const load=useCallback(async()=>{setLoading(true);try{const [me,g,c]=await Promise.all([api.me(),api.games(),api.clubs()]);setProfile(me);setGames(g);setClubs(c);}catch(e){setNotice({kind:"error",text:e instanceof Error?e.message:"Не удалось загрузить данные"});}finally{setLoading(false);}},[]);
  useEffect(()=>{void load();},[load]);
