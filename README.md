@@ -95,7 +95,7 @@ SDK передаёт Telegram Init Data в заголовке X-Telegram-Init-Da
 | VITE_API_URL | адрес API для frontend |
 | VITE_DEV_USER_ID | тестовый ID для локального режима |
 
-Для административных запросов передавайте X-Admin-Token. Если ADMIN_TOKEN не задан, доступ запрещён. Никогда не коммитьте реальные токены: файл .env исключён через .gitignore.
+Для административных запросов передавайте X-Admin-Token. Если ADMIN_TOKEN не задан, доступ запрещён. Сгенерируйте случайный секрет командой python -c "import secrets; print(secrets.token_urlsafe(32))" и задайте его в backend/.env. Никогда не коммитьте реальные токены: файл .env исключён через .gitignore.
 
 ## API
 
