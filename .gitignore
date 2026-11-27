@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.db
+.venv/
+venv/
+.env
+.pytest_cache/
+.coverage
+node_modules/
+frontend/dist/
+frontend/.vite/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
