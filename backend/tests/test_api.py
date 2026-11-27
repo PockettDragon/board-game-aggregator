@@ -1,10 +1,16 @@
 from datetime import datetime, timedelta, timezone
+import hashlib
+import hmac
+import json
+import time
+from urllib.parse import parse_qsl, urlencode
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 from app.database import Base, get_db
+from app.auth import validate_telegram_init_data
 from app.main import app
 
 
@@ -73,3 +79,37 @@ def test_game_capacity_cannot_be_exceeded(client):
 
 def test_api_requires_authentication(client):
     assert client.get("/api/games").status_code == 401
+
+
+def signed_init_data(token: str, auth_date: int) -> str:
+    fields = {
+        "auth_date": str(auth_date),
+        "user": json.dumps({"id": 987654, "first_name": "Тест"}, ensure_ascii=False, separators=(",", ":")),
+    }
+    check = "\n".join(f"{key}={value}" for key, value in sorted(fields.items()))
+    secret = hmac.new(b"WebAppData", token.encode(), hashlib.sha256).digest()
+    signature = hmac.new(secret, check.encode(), hashlib.sha256).hexdigest()
+    return urlencode({**fields, "hash": signature})
+
+
+def test_telegram_init_data_signature_is_validated():
+    token = "123456:example-bot-token"
+    init_data = signed_init_data(token, int(time.time()))
+    result = validate_telegram_init_data(init_data, token, 300)
+    assert result["telegram_id"] == 987654
+    assert result["user"]["first_name"] == "Тест"
+
+
+def test_forged_telegram_init_data_is_rejected():
+    token = "123456:example-bot-token"
+    params = dict(parse_qsl(signed_init_data(token, int(time.time()))))
+    params["user"] = json.dumps({"id": 111111, "first_name": "Подмена"}, ensure_ascii=False)
+    with pytest.raises(ValueError, match="подпись"):
+        validate_telegram_init_data(urlencode(params), token, 300)
+
+
+def test_expired_telegram_init_data_is_rejected():
+    token = "123456:example-bot-token"
+    init_data = signed_init_data(token, int(time.time()) - 600)
+    with pytest.raises(ValueError, match="истёк"):
+        validate_telegram_init_data(init_data, token, 60)
