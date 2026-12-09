@@ -25,7 +25,7 @@ TableUp помогает игрокам находить настольные и
 
 ## Требования
 
-Windows 10/11, Python 3.11+, Node.js 20+ и npm. Для Telegram Mini App нужен бот и публичный HTTPS-адрес frontend и backend.
+Windows 10/11, Python 3.11+, Node.js 22+ и npm. Для Telegram Mini App нужен бот и публичный HTTPS-адрес frontend и backend.
 
 ## Запуск на Windows
 
