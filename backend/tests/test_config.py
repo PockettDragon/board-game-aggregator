@@ -43,3 +43,8 @@ def test_default_environment_is_production_and_dev_auth_off():
 def test_cors_origins_are_split():
     config = make(app_env="development", cors_origins=" http://a.test , http://b.test ,")
     assert config.allowed_origins == ["http://a.test", "http://b.test"]
+
+
+def test_production_requires_admin_token():
+    with pytest.raises(ValidationError, match="ADMIN_TOKEN"):
+        make(app_env="production", dev_auth_enabled=False, bot_token="123:abc", admin_token="")
