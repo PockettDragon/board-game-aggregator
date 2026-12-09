@@ -44,7 +44,9 @@ class Settings(BaseSettings):
             problems.append("DEV_AUTH_ENABLED должен быть false")
         if not self.bot_token:
             problems.append("BOT_TOKEN обязателен для проверки Telegram Init Data")
-        if self.admin_token and len(self.admin_token) < MIN_ADMIN_TOKEN_LENGTH:
+        if not self.admin_token:
+            problems.append("ADMIN_TOKEN обязателен для защиты административных API")
+        elif len(self.admin_token) < MIN_ADMIN_TOKEN_LENGTH:
             problems.append(f"ADMIN_TOKEN должен быть не короче {MIN_ADMIN_TOKEN_LENGTH} символов")
         if problems:
             raise ValueError(
