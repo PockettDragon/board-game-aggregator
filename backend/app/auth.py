@@ -3,8 +3,10 @@ import hmac
 import json
 import time
 from urllib.parse import parse_qsl
+
 from fastapi import Depends, Header, HTTPException, status
 from sqlalchemy.orm import Session
+
 from .config import settings
 from .database import get_db
 from .models import User
@@ -44,7 +46,9 @@ def get_current_user(
 ) -> User:
     if telegram_init_data:
         try:
-            identity = validate_telegram_init_data(telegram_init_data, settings.bot_token, settings.telegram_auth_max_age)
+            identity = validate_telegram_init_data(
+                telegram_init_data, settings.bot_token, settings.telegram_auth_max_age
+            )
         except ValueError as exc:
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=str(exc)) from exc
         telegram_user = identity["user"]

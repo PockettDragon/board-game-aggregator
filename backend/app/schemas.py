@@ -1,5 +1,6 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Literal
+
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
@@ -11,6 +12,7 @@ class ProfileUpdate(BaseModel):
     role: Literal["player", "master", "organizer"]
     master_specialization: str = Field(default="", max_length=120)
     master_bio: str = Field(default="", max_length=1200)
+    discoverable: bool = False
 
     @field_validator("display_name", "city")
     @classmethod
@@ -36,10 +38,13 @@ class ProfileOut(BaseModel):
     role: str
     master_specialization: str
     master_bio: str
+    discoverable: bool
     model_config = ConfigDict(from_attributes=True)
 
 
 class PublicUserOut(BaseModel):
+    """Публичный профиль: без Telegram ID и без признака видимости."""
+
     id: int
     display_name: str
     city: str
@@ -66,8 +71,8 @@ class GameCreate(BaseModel):
     @classmethod
     def require_future_date(cls, value: datetime) -> datetime:
         if value.tzinfo is None:
-            value = value.replace(tzinfo=timezone.utc)
-        if value <= datetime.now(timezone.utc):
+            value = value.replace(tzinfo=UTC)
+        if value <= datetime.now(UTC):
             raise ValueError("Дата игры должна быть в будущем")
         return value
 
@@ -118,3 +123,26 @@ class ClubOut(BaseModel):
     contacts: str
     website: str
     games: list[str]
+    upcoming_games_count: int = 0
+
+
+class AdminGameOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    title: str
+    city: str
+    starts_at: datetime
+
+
+class AdminUserOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    telegram_id: int
+    display_name: str
+    city: str
+    role: str
+
+
+class StatusOut(BaseModel):
+    status: str
+    message: str = ""

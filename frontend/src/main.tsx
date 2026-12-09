@@ -5,4 +5,8 @@ import App from "./App";
 import "./styles.css";
 WebApp.ready();
 WebApp.expand();
-ReactDOM.createRoot(document.getElementById("root")!).render(<React.StrictMode><App /></React.StrictMode>);
+ReactDOM.createRoot(document.getElementById("root")!).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+);

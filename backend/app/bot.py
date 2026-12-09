@@ -1,8 +1,10 @@
 import asyncio
 import logging
+
 from aiogram import Bot, Dispatcher
 from aiogram.filters import Command, CommandStart
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message, WebAppInfo
+
 from .config import settings
 
 
@@ -17,8 +19,15 @@ async def main() -> None:
 
     @dispatcher.message(CommandStart())
     async def start(message: Message):
-        keyboard = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="Открыть TableUp", web_app=WebAppInfo(url=settings.webapp_url))]])
-        await message.answer("TableUp — найди компанию для настольной игры или НРИ. Открой приложение, чтобы посмотреть ближайшие встречи.", reply_markup=keyboard)
+        keyboard = InlineKeyboardMarkup(
+            inline_keyboard=[
+                [InlineKeyboardButton(text="Открыть TableUp", web_app=WebAppInfo(url=settings.webapp_url))]
+            ]
+        )
+        await message.answer(
+            "TableUp — найди компанию для настольной игры или НРИ. Открой приложение, чтобы посмотреть ближайшие встречи.",
+            reply_markup=keyboard,
+        )
 
     @dispatcher.message(Command("help"))
     async def help_command(message: Message):

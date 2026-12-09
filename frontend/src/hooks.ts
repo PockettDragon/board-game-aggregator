@@ -1,0 +1,11 @@
+import { useEffect, useState } from "react";
+
+/** Возвращает value с задержкой: пока пользователь печатает, запросы не уходят. */
+export function useDebounced<T>(value: T, delay = 400): T {
+  const [debounced, setDebounced] = useState(value);
+  useEffect(() => {
+    const id = window.setTimeout(() => setDebounced(value), delay);
+    return () => window.clearTimeout(id);
+  }, [value, delay]);
+  return debounced;
+}
