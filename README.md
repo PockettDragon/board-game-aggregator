@@ -112,7 +112,7 @@ SDK передаёт Telegram Init Data в заголовке `X-Telegram-Init-D
 | `VITE_API_URL`          | `http://127.0.0.1:8000`    | адрес API для frontend                                                                       |
 | `VITE_DEV_USER_ID`      | `100001`                   | тестовый ID для локального режима                                                            |
 
-В production приложение не запустится, если `DEV_AUTH_ENABLED=true`, не задан `BOT_TOKEN` или `ADMIN_TOKEN` короче 16 символов.
+В production приложение не запустится, если `DEV_AUTH_ENABLED=true`, не заданы `BOT_TOKEN` или `ADMIN_TOKEN`, либо `ADMIN_TOKEN` короче 16 символов.
 
 Для административных запросов передавайте `X-Admin-Token`. Если `ADMIN_TOKEN` не задан, доступ запрещён. Сгенерируйте секрет командой `python -c "import secrets; print(secrets.token_urlsafe(32))"` и задайте его в `backend/.env`. Никогда не коммитьте реальные токены: файл `.env` исключён через `.gitignore`.
 
