@@ -2,7 +2,7 @@ from datetime import UTC, datetime, timedelta
 
 from sqlalchemy.orm import Session
 
-from .models import Club, Game, Registration, User
+from .models import Club, Game, GameTransition, Registration, User
 
 DEMO_ORGANIZER_ID = -900001
 DEMO_PLAYER_IDS = (-900101, -900102, -900103)
@@ -18,6 +18,7 @@ def get_or_create_demo_user(db: Session, telegram_id: int, display_name: str, ro
             interests=["Настольные игры", "НРИ"],
             experience="Опытный",
             role=role,
+            organizer_approved=role == "organizer",
             discoverable=False,
         )
         db.add(user)
@@ -34,6 +35,7 @@ def seed_demo_data(db: Session) -> None:
                     name="Игровая гостиная РУДН · демо",
                     address="ул. Миклухо-Маклая, 6, Москва",
                     city="Москва",
+                    pilot_approved=True,
                     description="Демонстрационная площадка пилота TableUp для встреч студентов и любителей настольных игр.",
                     contacts="Контакт через организатора мероприятия",
                     games=["Кооперативные игры", "Евроигры", "НРИ"],
@@ -42,6 +44,7 @@ def seed_demo_data(db: Session) -> None:
                     name="Кубик · демо-клуб",
                     address="Москва, Юго-Западный округ",
                     city="Москва",
+                    pilot_approved=True,
                     description="Пример клуба с открытыми игровыми столами и регулярными встречами.",
                     contacts="club@example.com",
                     games=["Стратегии", "Пати-игры"],
@@ -50,6 +53,7 @@ def seed_demo_data(db: Session) -> None:
                     name="Подземелье · демо-площадка",
                     address="Москва, центр",
                     city="Москва",
+                    pilot_approved=True,
                     description="Демонстрационная площадка для ваншотов и кампаний по НРИ.",
                     contacts="@tableup_demo",
                     games=["Dungeons & Dragons", "НРИ"],
@@ -116,7 +120,12 @@ def seed_demo_data(db: Session) -> None:
             ),
         ]
         for game, participants in demo_games:
-            game.reserved_count = len(participants)
             game.registrations = [Registration(user_id=player.id) for player in participants]
             db.add(game)
+            db.flush()
+            db.add(GameTransition(game_id=game.id, status="published"))
+            db.add_all(
+                GameTransition(game_id=game.id, registration=registration, status="registered")
+                for registration in game.registrations
+            )
     db.commit()

@@ -65,7 +65,7 @@ def test_valid_init_data_authenticates_over_http(client, monkeypatch):
     response = client.get("/api/me", headers=headers)
     assert response.status_code == 200
     assert response.json()["telegram_id"] == 777
-    assert response.json()["display_name"] == "Тест"
+    assert response.json()["display_name"] == "Игрок"
 
 
 def test_expired_init_data_returns_401_over_http(client, monkeypatch):

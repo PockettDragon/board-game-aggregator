@@ -1,9 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 :root {
-  font-family: "DM Sans", sans-serif;
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
   color: #f4f3f8;
   background: #11131a;
   font-synthesis: none;
@@ -20,7 +20,13 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: radial-gradient(ellipse at 85% -5%, rgba(113, 81, 184, 0.16), transparent 33%), var(--bg);
+  background:
+    radial-gradient(
+      ellipse at 85% -5%,
+      rgba(113, 81, 184, 0.16),
+      transparent 33%
+    ),
+    var(--bg);
 }
 button,
 input,
@@ -57,7 +63,7 @@ button:disabled {
   border: 0;
   color: #fff;
   font:
-    800 21px Manrope,
+    800 21px system-ui,
     sans-serif;
   letter-spacing: -1px;
   padding: 0;
@@ -117,7 +123,7 @@ button:disabled {
 .hero h1,
 .page-intro h1 {
   font:
-    800 clamp(33px, 7vw, 47px)/1.12 Manrope,
+    800 clamp(33px, 7vw, 47px)/1.12 system-ui,
     sans-serif;
   letter-spacing: -2px;
   margin: 17px 0 12px;
@@ -187,7 +193,11 @@ button:disabled {
   place-items: center;
   color: #c2adff;
   border: 1px solid rgba(207, 187, 255, 0.35);
-  background: linear-gradient(145deg, rgba(168, 140, 255, 0.26), rgba(83, 65, 123, 0.2));
+  background: linear-gradient(
+    145deg,
+    rgba(168, 140, 255, 0.26),
+    rgba(83, 65, 123, 0.2)
+  );
   box-shadow: 0 20px 50px #100e19;
   border-radius: 22px;
 }
@@ -216,7 +226,7 @@ button:disabled {
 }
 .section-heading h2 {
   font:
-    700 20px Manrope,
+    700 20px system-ui,
     sans-serif;
   letter-spacing: -0.6px;
   margin: 5px 0 0;
@@ -258,7 +268,7 @@ button:disabled {
 }
 .action-card strong {
   font:
-    700 14px Manrope,
+    700 14px system-ui,
     sans-serif;
 }
 .action-card small {
@@ -335,7 +345,11 @@ button:disabled {
   padding: 10px;
   overflow: hidden;
   background:
-    radial-gradient(circle at 75% 15%, rgba(193, 163, 255, 0.55), transparent 40%),
+    radial-gradient(
+      circle at 75% 15%,
+      rgba(193, 163, 255, 0.55),
+      transparent 40%
+    ),
     linear-gradient(140deg, #59458b, #29263e);
 }
 .game-cover span {
@@ -352,7 +366,11 @@ button:disabled {
 }
 .cover-rpg {
   background:
-    radial-gradient(circle at 70% 20%, rgba(255, 177, 128, 0.43), transparent 38%),
+    radial-gradient(
+      circle at 70% 20%,
+      rgba(255, 177, 128, 0.43),
+      transparent 38%
+    ),
     linear-gradient(145deg, #794e48, #302434);
 }
 .cover-rpg strong {
@@ -379,7 +397,7 @@ button:disabled {
 }
 .game-card h3 {
   font:
-    700 14px Manrope,
+    700 14px system-ui,
     sans-serif;
   margin: 8px 0 5px;
 }
@@ -472,17 +490,29 @@ textarea::placeholder {
   justify-content: center;
   position: relative;
   background:
-    radial-gradient(circle at 50% 40%, rgba(180, 155, 255, 0.38), transparent 40%),
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(180, 155, 255, 0.38),
+      transparent 40%
+    ),
     linear-gradient(120deg, #302746, #242332);
 }
 .club-visual-1 {
   background:
-    radial-gradient(circle at 50% 40%, rgba(96, 157, 205, 0.36), transparent 40%),
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(96, 157, 205, 0.36),
+      transparent 40%
+    ),
     linear-gradient(120deg, #1d3542, #252332);
 }
 .club-visual-2 {
   background:
-    radial-gradient(circle at 50% 40%, rgba(220, 142, 92, 0.35), transparent 40%),
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(220, 142, 92, 0.35),
+      transparent 40%
+    ),
     linear-gradient(120deg, #49312f, #252332);
 }
 .club-symbol {
@@ -502,7 +532,7 @@ textarea::placeholder {
 }
 .club-content h3 {
   font:
-    700 17px Manrope,
+    700 17px system-ui,
     sans-serif;
   margin: 7px 0;
 }
@@ -618,7 +648,7 @@ textarea::placeholder {
 }
 .empty-state h3 {
   font:
-    700 15px Manrope,
+    700 15px system-ui,
     sans-serif;
   color: #f0edf8;
   margin: 8px 0;
@@ -705,12 +735,20 @@ textarea::placeholder {
   justify-content: center;
   flex-direction: column;
   background:
-    radial-gradient(circle at 55% 40%, rgba(193, 163, 255, 0.55), transparent 40%),
+    radial-gradient(
+      circle at 55% 40%,
+      rgba(193, 163, 255, 0.55),
+      transparent 40%
+    ),
     linear-gradient(140deg, #59458b, #29263e);
 }
 .detail-art.cover-rpg {
   background:
-    radial-gradient(circle at 55% 40%, rgba(255, 177, 128, 0.4), transparent 40%),
+    radial-gradient(
+      circle at 55% 40%,
+      rgba(255, 177, 128, 0.4),
+      transparent 40%
+    ),
     linear-gradient(140deg, #794e48, #302434);
 }
 .detail-art span {
@@ -724,7 +762,7 @@ textarea::placeholder {
 }
 .detail-card h1 {
   font:
-    800 27px/1.2 Manrope,
+    800 27px/1.2 system-ui,
     sans-serif;
   letter-spacing: -1px;
   margin: 9px 0;
@@ -781,7 +819,7 @@ textarea::placeholder {
 }
 .modal-heading h2 {
   font:
-    700 18px Manrope,
+    700 18px system-ui,
     sans-serif;
   margin: 0;
 }
@@ -942,7 +980,7 @@ textarea::placeholder {
 }
 .session-expired h2 {
   font:
-    700 20px Manrope,
+    700 20px system-ui,
     sans-serif;
   margin: 0;
 }
@@ -952,4 +990,80 @@ textarea::placeholder {
   color: #a6a2b2;
   margin: 0 0 8px;
   max-width: 320px;
+}
+
+.app-shell {
+  padding-top: max(
+    env(safe-area-inset-top),
+    var(--tg-content-safe-area-inset-top, 0px)
+  );
+  padding-bottom: calc(
+    106px +
+      max(env(safe-area-inset-bottom), var(--tg-safe-area-inset-bottom, 0px))
+  );
+  overflow-wrap: anywhere;
+}
+.bottom-nav {
+  padding-bottom: calc(
+    9px +
+      max(env(safe-area-inset-bottom), var(--tg-safe-area-inset-bottom, 0px))
+  );
+}
+.modal {
+  max-height: min(88dvh, var(--tg-viewport-height, 88dvh));
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  overscroll-behavior: contain;
+}
+.invite {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.invite span {
+  font-size: 13px;
+  color: #aeebd4;
+}
+.management {
+  padding: 18px;
+  margin-top: 16px;
+}
+.management h2 {
+  font-size: 18px;
+}
+.participant {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.fact {
+  min-width: 0;
+}
+.fact small,
+.nav-item {
+  font-size: 11px;
+  color: #adb3c5;
+}
+.fact strong,
+.game-facts,
+.toast {
+  font-size: 13px;
+}
+.two-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.two-fields > * {
+  min-width: 0;
+}
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+    scroll-margin-block: 70px;
+  }
+  button {
+    min-height: 44px;
+  }
 }

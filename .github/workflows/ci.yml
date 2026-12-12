@@ -6,7 +6,22 @@ on:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: tableup
+          POSTGRES_PASSWORD: tableup-test
+          POSTGRES_DB: tableup_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tableup -d tableup_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     env:
+      TABLEUP_TEST_POSTGRES_URL: "postgresql+psycopg://tableup:tableup-test@127.0.0.1:5432/tableup_test"
       APP_ENV: development
       DEV_AUTH_ENABLED: "true"
       SEED_DEMO_DATA: "false"
@@ -36,7 +51,17 @@ jobs:
         working-directory: frontend
       - run: npm run lint
         working-directory: frontend
+      - run: npm run format:check
+        working-directory: frontend
       - run: npm test
         working-directory: frontend
       - run: npm run build
         working-directory: frontend
+  images:
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --target api -t tableup-api:$GITHUB_SHA .
+      - run: docker build --target web -t tableup-web:$GITHUB_SHA .
+      - run: docker run --rm --entrypoint caddy -e SITE_HOST=pilot.example.org tableup-web:$GITHUB_SHA validate --config /etc/caddy/Caddyfile

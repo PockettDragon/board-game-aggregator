@@ -3,6 +3,7 @@ import { GameCard } from "../components/GameCard";
 import type { Game } from "../types";
 
 export function HomeTab({
+  loading,
   upcoming,
   onOpenGame,
   onGames,
@@ -10,12 +11,13 @@ export function HomeTab({
   onClubs,
   onCreate,
 }: {
+  loading: boolean;
   upcoming: Game[];
   onOpenGame: (game: Game) => void;
   onGames: () => void;
-  onPlayers: () => void;
+  onPlayers?: () => void;
   onClubs: () => void;
-  onCreate: () => void;
+  onCreate?: () => void;
 }) {
   return (
     <section>
@@ -46,10 +48,38 @@ export function HomeTab({
         </div>
       </div>
       <div className="action-grid">
-        <Action color="violet" icon="✣" title="Найти игру" desc="События рядом с тобой" click={onGames} />
-        <Action color="blue" icon="◎" title="Найти игроков" desc="Люди с похожими интересами" click={onPlayers} />
-        <Action color="orange" icon="⌖" title="Найти клуб" desc="Игровые пространства" click={onClubs} />
-        <Action color="green" icon="＋" title="Создать игру" desc="Собери свою компанию" click={onCreate} />
+        <Action
+          color="violet"
+          icon="✣"
+          title="Найти игру"
+          desc="События рядом с тобой"
+          click={onGames}
+        />
+        {onPlayers && (
+          <Action
+            color="blue"
+            icon="◎"
+            title="Найти игроков"
+            desc="Люди с похожими интересами"
+            click={onPlayers}
+          />
+        )}
+        <Action
+          color="orange"
+          icon="⌖"
+          title="Найти клуб"
+          desc="Игровые пространства"
+          click={onClubs}
+        />
+        {onCreate && (
+          <Action
+            color="green"
+            icon="＋"
+            title="Создать игру"
+            desc="Собери свою компанию"
+            click={onCreate}
+          />
+        )}
       </div>
       <div className="section-heading upcoming-heading">
         <div>
@@ -64,7 +94,13 @@ export function HomeTab({
         {upcoming.map((game) => (
           <GameCard key={game.id} game={game} click={() => onOpenGame(game)} />
         ))}
-        {upcoming.length === 0 && <Empty title="Пока нет игр" text="Создай первое событие и пригласи компанию." />}
+        {loading && <p role="status">Загружаем игры…</p>}
+        {!loading && upcoming.length === 0 && (
+          <Empty
+            title="Пока нет игр"
+            text="Здесь появятся ближайшие встречи."
+          />
+        )}
       </div>
     </section>
   );

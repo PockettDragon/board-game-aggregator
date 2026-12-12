@@ -2,7 +2,15 @@ import type { Club } from "../types";
 
 const SYMBOLS = ["⌖", "✣", "⚄"];
 
-export function ClubCard({ club, index, onViewGames }: { club: Club; index: number; onViewGames: () => void }) {
+export function ClubCard({
+  club,
+  index,
+  onViewGames,
+}: {
+  club: Club;
+  index: number;
+  onViewGames: () => void;
+}) {
   return (
     <article className="club-card panel">
       <div className={"club-visual club-visual-" + (index % 3)}>
@@ -21,9 +29,16 @@ export function ClubCard({ club, index, onViewGames }: { club: Club; index: numb
             </span>
           ))}
         </div>
-        {club.contacts && <div className="club-contact">Контакты: {club.contacts}</div>}
+        {club.contacts && (
+          <div className="club-contact">Контакты: {club.contacts}</div>
+        )}
         {club.website && (
-          <a className="club-link" href={club.website} target="_blank" rel="noreferrer">
+          <a
+            className="club-link"
+            href={club.website}
+            target="_blank"
+            rel="noreferrer"
+          >
             Сайт клуба ↗
           </a>
         )}
@@ -32,7 +47,9 @@ export function ClubCard({ club, index, onViewGames }: { club: Club; index: numb
             Мероприятия клуба ({club.upcoming_games_count}) →
           </button>
         ) : (
-          <div className="club-contact">Пока нет опубликованных мероприятий</div>
+          <div className="club-contact">
+            Пока нет опубликованных мероприятий
+          </div>
         )}
       </div>
     </article>

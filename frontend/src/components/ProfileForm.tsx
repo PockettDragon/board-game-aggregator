@@ -27,7 +27,11 @@ export function ProfileForm({
       </label>
       <label>
         Город
-        <input required value={profile.city} onChange={(e) => onChange("city", e.target.value)} />
+        <input
+          required
+          value={profile.city}
+          onChange={(e) => onChange("city", e.target.value)}
+        />
       </label>
       <label>
         Интересующие игры
@@ -48,7 +52,10 @@ export function ProfileForm({
       </label>
       <label>
         Игровой опыт
-        <select value={profile.experience} onChange={(e) => onChange("experience", e.target.value)}>
+        <select
+          value={profile.experience}
+          onChange={(e) => onChange("experience", e.target.value)}
+        >
           <option>Новичок</option>
           <option>Есть опыт</option>
           <option>Опытный</option>
@@ -56,7 +63,10 @@ export function ProfileForm({
       </label>
       <label>
         Моя роль
-        <select value={profile.role} onChange={(e) => onChange("role", e.target.value as Profile["role"])}>
+        <select
+          value={profile.role}
+          onChange={(e) => onChange("role", e.target.value as Profile["role"])}
+        >
           <option value="player">Игрок</option>
           <option value="master">Мастер НРИ</option>
           <option value="organizer">Организатор</option>
@@ -68,7 +78,9 @@ export function ProfileForm({
             Специализация мастера
             <input
               value={profile.master_specialization}
-              onChange={(e) => onChange("master_specialization", e.target.value)}
+              onChange={(e) =>
+                onChange("master_specialization", e.target.value)
+              }
               placeholder="D&D 5e, Pathfinder…"
             />
           </label>
@@ -83,21 +95,43 @@ export function ProfileForm({
           </label>
         </>
       )}
-      <label className="checkbox-label">
-        <input
-          type="checkbox"
-          checked={profile.discoverable}
-          onChange={(e) => onChange("discoverable", e.target.checked)}
-        />
-        <span>
-          Показывать меня в поиске игроков
-          <small>Другие игроки увидят имя, город, интересы и опыт. Выключено по умолчанию.</small>
-        </span>
-      </label>
+      {profile.can_publish && (
+        <label>
+          Публичный Telegram-контакт организатора (для публикации)
+          <input
+            type="url"
+            maxLength={240}
+            value={profile.organizer_contact}
+            onChange={(event) =>
+              onChange("organizer_contact", event.target.value)
+            }
+            placeholder="https://t.me/..."
+          />
+        </label>
+      )}
+      {profile.player_search_enabled && (
+        <label className="checkbox-label">
+          <input
+            type="checkbox"
+            checked={profile.discoverable}
+            onChange={(e) => onChange("discoverable", e.target.checked)}
+          />
+          <span>
+            Показывать меня в поиске игроков
+            <small>
+              Другие игроки увидят игровое имя, город, роль и опыт. Выключено по
+              умолчанию.
+            </small>
+          </span>
+        </label>
+      )}
       <button className="primary-button full-button" disabled={busy}>
         {busy ? "Сохраняем…" : "Сохранить профиль"}
       </button>
-      <p className="privacy-note">Telegram ID используется для идентификации и не показывается другим игрокам.</p>
+      <p className="privacy-note">
+        Telegram ID используется для идентификации и не показывается другим
+        игрокам.
+      </p>
     </form>
   );
 }

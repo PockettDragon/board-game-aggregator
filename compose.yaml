@@ -1,0 +1,53 @@
+name: tableup
+x-runtime: &runtime
+  restart: unless-stopped
+  stop_grace_period: 35s
+  logging:
+    driver: json-file
+    options: {max-size: "5m", max-file: "3"}
+  security_opt: ["no-new-privileges:true"]
+x-python: &python
+  <<: *runtime
+  image: tableup-api:${RELEASE:?set RELEASE}
+  env_file: deploy/.env
+  environment: {APP_ENV: production, AUTO_MIGRATE: "false"}
+  volumes: [state:/state]
+  mem_limit: 224m
+services:
+  api:
+    <<: *python
+    build: {context: ., target: api}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/ready',timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  migrate:
+    <<: *python
+    profiles: [ops]
+    restart: "no"
+    command: ["alembic","upgrade","head"]
+  bot:
+    <<: *python
+    command: ["python","-m","app.bot"]
+    depends_on: {api: {condition: service_healthy}}
+  worker:
+    <<: *python
+    command: ["python","-m","app.worker"]
+    depends_on: {api: {condition: service_healthy}}
+  web:
+    <<: *runtime
+    image: tableup-web:${RELEASE:?set RELEASE}
+    build:
+      context: .
+      target: web
+      args: {VITE_MINI_APP_URL: "${VITE_MINI_APP_URL:-}"}
+    ports: ["80:8080","443:8443"]
+    environment: {SITE_HOST: "${SITE_HOST:?set SITE_HOST}"}
+    mem_limit: 96m
+    volumes: [certs:/data, config:/config]
+    depends_on: {api: {condition: service_healthy}}
+volumes:
+  state:
+  certs:
+  config:

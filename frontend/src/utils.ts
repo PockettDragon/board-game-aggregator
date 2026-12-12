@@ -1,19 +1,35 @@
 import type { Role } from "./types";
 
-/** Значение для <input type="datetime-local"> через `days` дней, в локальном времени. */
-export function dateInput(days = 2): string {
-  const date = new Date(Date.now() + days * 86400000);
-  date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
-  return date.toISOString().slice(0, 16);
+const MOSCOW = "Europe/Moscow";
+
+const moscowInputFormat = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: MOSCOW,
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+});
+
+/** Значение datetime-local через указанное число дней по Москве. */
+export function dateInput(days = 2, base = Date.now()): string {
+  return moscowInputFormat.format(base + days * 86400000).replace(" ", "T");
+}
+
+/** Время будущей встречи в Москве (UTC+03:00 в период пилота). */
+export function moscowDateToIso(value: string): string {
+  return new Date(value + "+03:00").toISOString();
 }
 
 export function dateLabel(value: string): string {
-  return new Intl.DateTimeFormat("ru-RU", {
+  const formatted = new Intl.DateTimeFormat("ru-RU", {
+    timeZone: MOSCOW,
     day: "numeric",
     month: "long",
     hour: "2-digit",
     minute: "2-digit",
   }).format(new Date(value));
+  return formatted + " МСК";
 }
 
 export function priceLabel(value: number): string {
@@ -29,3 +45,10 @@ export const roleLabel: Record<Role, string> = {
 export function errorMessage(error: unknown, fallback: string): string {
   return error instanceof Error && error.message ? error.message : fallback;
 }
+
+export const registrationLabels = {
+  registered: "Вы записаны",
+  attended: "Участие подтверждено",
+  no_show: "Неявка",
+  cancelled: "Запись отменена",
+};

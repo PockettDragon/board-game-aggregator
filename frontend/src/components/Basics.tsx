@@ -23,7 +23,15 @@ export function Action({
   );
 }
 
-export function Intro({ eyebrow, title, text }: { eyebrow: string; title: ReactNode; text: string }) {
+export function Intro({
+  eyebrow,
+  title,
+  text,
+}: {
+  eyebrow: string;
+  title: ReactNode;
+  text: string;
+}) {
   return (
     <div className="page-intro">
       <div className="eyebrow muted">{eyebrow}</div>
@@ -58,7 +66,15 @@ export function Empty({
   );
 }
 
-export function Modal({ title, children, close }: { title: string; children: ReactNode; close: () => void }) {
+export function Modal({
+  title,
+  children,
+  close,
+}: {
+  title: string;
+  children: ReactNode;
+  close: () => void;
+}) {
   return (
     <div
       className="modal-backdrop"
@@ -66,7 +82,12 @@ export function Modal({ title, children, close }: { title: string; children: Rea
         if (event.target === event.currentTarget) close();
       }}
     >
-      <section className="modal panel" role="dialog" aria-modal="true" aria-label={title}>
+      <section
+        className="modal panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+      >
         <div className="modal-heading">
           <h2>{title}</h2>
           <button className="close-button" onClick={close} aria-label="Закрыть">

@@ -1,8 +1,8 @@
 from datetime import UTC, datetime, timedelta
 
-from app.models import Game, Registration
+from app.models import Game, Notification, OperatorAudit, Registration
 
-from .conftest import ADMIN_HEADERS, auth, create_game, game_payload, insert_past_game
+from .conftest import ADMIN_HEADERS, approve_organizer, auth, create_game, game_payload, insert_past_game
 
 
 def profile_payload(**overrides):
@@ -103,6 +103,7 @@ def test_game_in_the_past_cannot_be_created(client):
 
 
 def test_game_with_unknown_club_is_rejected(client):
+    approve_organizer(client, 222)
     response = client.post("/api/games", headers=auth(222), json=game_payload(club_id=999))
     assert response.status_code == 404
 
@@ -143,7 +144,11 @@ def test_cancel_frees_a_place_and_counter_stays_consistent(client, session_facto
     assert client.post(f"/api/games/{game_id}/registrations", headers=auth(444)).status_code == 201
     with session_factory() as db:
         game = db.get(Game, game_id)
-        assert game.reserved_count == db.query(Registration).filter_by(game_id=game_id).count() == 2
+        assert (
+            len(game.active_registrations)
+            == db.query(Registration).filter_by(game_id=game_id, status="registered").count()
+            == 2
+        )
 
 
 def test_past_games_are_hidden_and_cannot_be_joined(client, session_factory):
@@ -198,29 +203,26 @@ def test_games_can_be_filtered_by_club(client):
 # ---------- уведомления ----------
 
 
-def test_organizer_is_notified_in_background_after_registration(client, monkeypatch):
-    calls = []
+def test_organizer_is_notified_in_background_after_registration(client, session_factory):
+    import asyncio
+    from unittest.mock import AsyncMock
 
-    async def fake_notify(telegram_id, title, player):
-        calls.append((telegram_id, title, player))
+    from app.worker import deliver_one
 
-    monkeypatch.setattr("app.routers.games.notify_organizer", fake_notify)
     game_id = create_game(client, 501, title="Вечер игр")
     client.put("/api/me", headers=auth(502), json=profile_payload(display_name="Игрок Пётр"))
     assert client.post(f"/api/games/{game_id}/registrations", headers=auth(502)).status_code == 201
-    assert calls == [(501, "Вечер игр", "Игрок Пётр")]
+    bot = AsyncMock()
+    assert asyncio.run(deliver_one(bot, session_factory))
+    recipient, text = bot.send_message.await_args.args
+    assert recipient == 501 and "Вечер игр" in text and "Игрок Пётр" in text
 
 
-def test_no_notification_when_registration_fails(client, monkeypatch):
-    calls = []
-
-    async def fake_notify(*args):
-        calls.append(args)
-
-    monkeypatch.setattr("app.routers.games.notify_organizer", fake_notify)
+def test_no_notification_when_registration_fails(client, session_factory):
     game_id = create_game(client, 511)
     assert client.post(f"/api/games/{game_id}/registrations", headers=auth(511)).status_code == 409
-    assert calls == []
+    with session_factory() as db:
+        assert db.query(Notification).count() == 0
 
 
 # ---------- клубы ----------
@@ -278,13 +280,15 @@ def test_admin_lists_and_club_management(client):
     )
 
 
-def test_admin_delete_game_removes_registrations(client, session_factory):
+def test_admin_removes_publication_and_keeps_registration_history(client, session_factory):
     game_id = create_game(client, 541)
     client.post(f"/api/games/{game_id}/registrations", headers=auth(542))
     assert client.delete(f"/api/admin/games/{game_id}", headers=ADMIN_HEADERS).status_code == 200
-    assert client.delete(f"/api/admin/games/{game_id}", headers=ADMIN_HEADERS).status_code == 404
+    assert client.delete(f"/api/admin/games/{game_id}", headers=ADMIN_HEADERS).status_code == 200
+    assert client.get(f"/api/games/{game_id}", headers=auth(542)).status_code == 404
     with session_factory() as db:
-        assert db.query(Registration).count() == 0
+        assert db.query(Registration).one().status == "cancelled"
+        assert db.query(OperatorAudit).filter_by(action="publication_removed", target_id=game_id).count() == 1
 
 
 def test_club_reports_number_of_upcoming_games(client, session_factory):

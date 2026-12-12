@@ -27,7 +27,7 @@ export function GamesTab({
   onResetClub: () => void;
   onOpenGame: (game: Game) => void;
   onLoadMore: () => void;
-  onCreate: () => void;
+  onCreate?: () => void;
 }) {
   return (
     <section>
@@ -43,14 +43,20 @@ export function GamesTab({
         text="Выбирай событие и присоединяйся к игрокам."
       />
       <div className="filter-row">
-        <input value={city} onChange={(e) => onCity(e.target.value)} placeholder="Город" />
+        <input
+          value={city}
+          onChange={(e) => onCity(e.target.value)}
+          placeholder="Город"
+        />
         <select value={kind} onChange={(e) => onKind(e.target.value)}>
           <option value="">Все игры</option>
           <option value="board">Настольные</option>
           <option value="rpg">НРИ</option>
         </select>
       </div>
-      <div className="list-meta">{loading ? "Загружаем…" : `Показано событий: ${games.length}`}</div>
+      <div className="list-meta">
+        {loading ? "Загружаем…" : `Показано событий: ${games.length}`}
+      </div>
       {clubFilterActive && (
         <button className="text-button" onClick={onResetClub}>
           Показать все игры ×
@@ -63,20 +69,26 @@ export function GamesTab({
         {!loading && games.length === 0 && (
           <Empty
             title="Ничего не найдено"
-            text="Измени фильтры или создай собственную игру."
-            action="Создать игру"
+            text="Измени фильтры, чтобы увидеть больше игр."
+            action={onCreate ? "Создать игру" : undefined}
             onAction={onCreate}
           />
         )}
       </div>
       {hasMore && (
-        <button className="outline-button full-button" disabled={loading} onClick={onLoadMore}>
+        <button
+          className="outline-button full-button"
+          disabled={loading}
+          onClick={onLoadMore}
+        >
           Показать ещё
         </button>
       )}
-      <button className="outline-button full-button" onClick={onCreate}>
-        ＋ Создать мероприятие
-      </button>
+      {onCreate && (
+        <button className="outline-button full-button" onClick={onCreate}>
+          ＋ Создать мероприятие
+        </button>
+      )}
     </section>
   );
 }
