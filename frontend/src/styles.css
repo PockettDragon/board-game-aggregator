@@ -20,7 +20,13 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: radial-gradient(ellipse at 85% -5%, rgba(113, 81, 184, 0.16), transparent 33%), var(--bg);
+  background:
+    radial-gradient(
+      ellipse at 85% -5%,
+      rgba(113, 81, 184, 0.16),
+      transparent 33%
+    ),
+    var(--bg);
 }
 button,
 input,
@@ -187,7 +193,11 @@ button:disabled {
   place-items: center;
   color: #c2adff;
   border: 1px solid rgba(207, 187, 255, 0.35);
-  background: linear-gradient(145deg, rgba(168, 140, 255, 0.26), rgba(83, 65, 123, 0.2));
+  background: linear-gradient(
+    145deg,
+    rgba(168, 140, 255, 0.26),
+    rgba(83, 65, 123, 0.2)
+  );
   box-shadow: 0 20px 50px #100e19;
   border-radius: 22px;
 }
@@ -335,7 +345,11 @@ button:disabled {
   padding: 10px;
   overflow: hidden;
   background:
-    radial-gradient(circle at 75% 15%, rgba(193, 163, 255, 0.55), transparent 40%),
+    radial-gradient(
+      circle at 75% 15%,
+      rgba(193, 163, 255, 0.55),
+      transparent 40%
+    ),
     linear-gradient(140deg, #59458b, #29263e);
 }
 .game-cover span {
@@ -352,7 +366,11 @@ button:disabled {
 }
 .cover-rpg {
   background:
-    radial-gradient(circle at 70% 20%, rgba(255, 177, 128, 0.43), transparent 38%),
+    radial-gradient(
+      circle at 70% 20%,
+      rgba(255, 177, 128, 0.43),
+      transparent 38%
+    ),
     linear-gradient(145deg, #794e48, #302434);
 }
 .cover-rpg strong {
@@ -472,17 +490,29 @@ textarea::placeholder {
   justify-content: center;
   position: relative;
   background:
-    radial-gradient(circle at 50% 40%, rgba(180, 155, 255, 0.38), transparent 40%),
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(180, 155, 255, 0.38),
+      transparent 40%
+    ),
     linear-gradient(120deg, #302746, #242332);
 }
 .club-visual-1 {
   background:
-    radial-gradient(circle at 50% 40%, rgba(96, 157, 205, 0.36), transparent 40%),
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(96, 157, 205, 0.36),
+      transparent 40%
+    ),
     linear-gradient(120deg, #1d3542, #252332);
 }
 .club-visual-2 {
   background:
-    radial-gradient(circle at 50% 40%, rgba(220, 142, 92, 0.35), transparent 40%),
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(220, 142, 92, 0.35),
+      transparent 40%
+    ),
     linear-gradient(120deg, #49312f, #252332);
 }
 .club-symbol {
@@ -705,12 +735,20 @@ textarea::placeholder {
   justify-content: center;
   flex-direction: column;
   background:
-    radial-gradient(circle at 55% 40%, rgba(193, 163, 255, 0.55), transparent 40%),
+    radial-gradient(
+      circle at 55% 40%,
+      rgba(193, 163, 255, 0.55),
+      transparent 40%
+    ),
     linear-gradient(140deg, #59458b, #29263e);
 }
 .detail-art.cover-rpg {
   background:
-    radial-gradient(circle at 55% 40%, rgba(255, 177, 128, 0.4), transparent 40%),
+    radial-gradient(
+      circle at 55% 40%,
+      rgba(255, 177, 128, 0.4),
+      transparent 40%
+    ),
     linear-gradient(140deg, #794e48, #302434);
 }
 .detail-art span {

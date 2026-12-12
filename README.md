@@ -25,7 +25,7 @@ TableUp помогает игрокам находить настольные и
 
 ## Требования
 
-Windows 10/11, Python 3.11+, Node.js 22+ и npm. Для Telegram Mini App нужен бот и публичный HTTPS-адрес frontend и backend.
+Windows 10/11 или Linux. Используйте Python 3.11 и Node.js 22 LTS версии 22.22.2 или новее с npm. Для Telegram Mini App нужен бот и публичный HTTPS-адрес frontend и backend.
 
 ## Запуск на Windows
 
@@ -36,7 +36,7 @@ Windows 10/11, Python 3.11+, Node.js 22+ и npm. Для Telegram Mini App нуж
 ```powershell
 Copy-Item .env.example backend/.env
 cd backend
-py -3 -m venv .venv
+py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r requirements-dev.txt
@@ -54,10 +54,12 @@ Swagger API: http://127.0.0.1:8000/docs. При запуске автомати�
 ```powershell
 cd frontend
 npm ci
-npm run dev
+npm run dev -- --host 127.0.0.1
 ```
 
-Откройте http://localhost:5173. Локально используется тестовый пользователь из `VITE_DEV_USER_ID`.
+Если в Windows отсутствует команда `py`, запустите `python -m venv .venv` после проверки, что `python --version` показывает 3.11.
+
+Откройте http://127.0.0.1:5173. По умолчанию Vite обращается к API по адресу `http://127.0.0.1:8000` от имени тестового пользователя `100001`. Чтобы поменять эти параметры, задайте `VITE_API_URL` и `VITE_DEV_USER_ID` в `frontend/.env.local` и перезапустите Vite. В `backend/.env` задайте `CORS_ORIGINS` с адресом frontend целиком, включая схему и порт, если он отличается от стандартного.
 
 ### 3. Telegram-бот
 
@@ -70,6 +72,30 @@ python -m app.bot
 ```
 
 Бот завершится с сообщением, если `BOT_TOKEN` или публичный HTTPS `WEBAPP_URL` не заданы. Сайт и API работают без бота.
+
+## Запуск на Linux
+
+Из корня репозитория запустите API:
+
+```bash
+cp .env.example backend/.env
+cd backend
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Во втором терминале из корня репозитория запустите frontend:
+
+```bash
+cd frontend
+npm ci
+npm run dev -- --host 127.0.0.1
+```
+
+Проверьте API командой `curl -fsS http://127.0.0.1:8000/api/health`. Интерфейс доступен по адресу http://127.0.0.1:5173. Результаты диагностики и порядок задач приведены в [BASELINE.md](docs/pilot/BASELINE.md).
+
 
 ## Миграции базы данных
 

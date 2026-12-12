@@ -63,5 +63,13 @@ export interface GameFilters {
 
 export type NewGame = Pick<
   Game,
-  "title" | "description" | "game_type" | "starts_at" | "city" | "venue" | "max_players" | "price" | "experience"
+  | "title"
+  | "description"
+  | "game_type"
+  | "starts_at"
+  | "city"
+  | "venue"
+  | "max_players"
+  | "price"
+  | "experience"
 > & { club_id: number | null };
