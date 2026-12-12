@@ -58,7 +58,7 @@ def downgrade() -> None:
     # Keep historical foreign keys without recovering erased Telegram identifiers.
     users = sa.table("users", sa.column("id", sa.Integer()), sa.column("telegram_id", sa.BigInteger()))
     op.execute(
-        users.update().where(users.c.telegram_id.is_(None)).values(telegram_id=-9223372036854775808 + users.c.id)
+        users.update().where(users.c.telegram_id.is_(None)).values(telegram_id=sa.literal(-9223372036854775808, type_=sa.BigInteger()) + users.c.id)
     )
     with op.batch_alter_table("users") as batch:
         batch.drop_column("consent_accepted_at")
