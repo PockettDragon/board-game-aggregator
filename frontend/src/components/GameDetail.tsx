@@ -10,7 +10,15 @@ function Fact({ label, value }: { label: string; value: string }) {
   );
 }
 
-export function GameDetail({ game, busy, onJoin }: { game: Game; busy: boolean; onJoin: () => void }) {
+export function GameDetail({
+  game,
+  busy,
+  onJoin,
+}: {
+  game: Game;
+  busy: boolean;
+  onJoin: () => void;
+}) {
   const isRpg = game.game_type === "rpg";
   const full = !game.is_registered && game.available_places === 0;
   const label = busy
@@ -30,17 +38,26 @@ export function GameDetail({ game, busy, onJoin }: { game: Game; busy: boolean; 
         {isRpg ? "НРИ" : "BOARD GAME"} · {game.experience}
       </div>
       <h1>{game.title}</h1>
-      <p className="detail-description">{game.description || "Организатор пока не добавил описание."}</p>
+      <p className="detail-description">
+        {game.description || "Организатор пока не добавил описание."}
+      </p>
       <div className="detail-facts">
         <Fact label="Дата и время" value={dateLabel(game.starts_at)} />
         <Fact label="Место" value={game.venue + ", " + game.city} />
         <Fact label="Организатор" value={game.organizer_name} />
-        <Fact label="Участники" value={game.participants_count + " из " + game.max_players} />
+        <Fact
+          label="Участники"
+          value={game.participants_count + " из " + game.max_players}
+        />
         <Fact label="Стоимость" value={priceLabel(game.price)} />
         <Fact label="Свободно мест" value={String(game.available_places)} />
       </div>
       <button
-        className={game.is_registered ? "outline-button full-button" : "primary-button full-button"}
+        className={
+          game.is_registered
+            ? "outline-button full-button"
+            : "primary-button full-button"
+        }
         disabled={busy || full}
         onClick={onJoin}
       >

@@ -46,10 +46,34 @@ export function HomeTab({
         </div>
       </div>
       <div className="action-grid">
-        <Action color="violet" icon="✣" title="Найти игру" desc="События рядом с тобой" click={onGames} />
-        <Action color="blue" icon="◎" title="Найти игроков" desc="Люди с похожими интересами" click={onPlayers} />
-        <Action color="orange" icon="⌖" title="Найти клуб" desc="Игровые пространства" click={onClubs} />
-        <Action color="green" icon="＋" title="Создать игру" desc="Собери свою компанию" click={onCreate} />
+        <Action
+          color="violet"
+          icon="✣"
+          title="Найти игру"
+          desc="События рядом с тобой"
+          click={onGames}
+        />
+        <Action
+          color="blue"
+          icon="◎"
+          title="Найти игроков"
+          desc="Люди с похожими интересами"
+          click={onPlayers}
+        />
+        <Action
+          color="orange"
+          icon="⌖"
+          title="Найти клуб"
+          desc="Игровые пространства"
+          click={onClubs}
+        />
+        <Action
+          color="green"
+          icon="＋"
+          title="Создать игру"
+          desc="Собери свою компанию"
+          click={onCreate}
+        />
       </div>
       <div className="section-heading upcoming-heading">
         <div>
@@ -64,7 +88,12 @@ export function HomeTab({
         {upcoming.map((game) => (
           <GameCard key={game.id} game={game} click={() => onOpenGame(game)} />
         ))}
-        {upcoming.length === 0 && <Empty title="Пока нет игр" text="Создай первое событие и пригласи компанию." />}
+        {upcoming.length === 0 && (
+          <Empty
+            title="Пока нет игр"
+            text="Создай первое событие и пригласи компанию."
+          />
+        )}
       </div>
     </section>
   );

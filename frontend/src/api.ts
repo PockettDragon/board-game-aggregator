@@ -1,5 +1,12 @@
 import WebApp from "@twa-dev/sdk";
-import type { Club, Game, GameFilters, NewGame, Profile, PublicUser } from "./types";
+import type {
+  Club,
+  Game,
+  GameFilters,
+  NewGame,
+  Profile,
+  PublicUser,
+} from "./types";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
@@ -17,7 +24,9 @@ export class ApiError extends Error {
 }
 
 /** Собирает query-строку, пропуская пустые значения. Не зависит от URLSearchParams.size (нет в старых WebView). */
-export function buildQuery(params: Record<string, string | number | null | undefined>): string {
+export function buildQuery(
+  params: Record<string, string | number | null | undefined>,
+): string {
   const search = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {
     if (value === null || value === undefined || value === "") continue;
@@ -38,7 +47,11 @@ export function extractDetail(detail: unknown, fallback: string): string {
   if (typeof detail === "string" && detail) return detail;
   if (Array.isArray(detail)) {
     const messages = detail
-      .map((item) => (item && typeof item.msg === "string" ? item.msg.replace(/^Value error, /, "") : ""))
+      .map((item) =>
+        item && typeof item.msg === "string"
+          ? item.msg.replace(/^Value error, /, "")
+          : "",
+      )
       .filter(Boolean);
     if (messages.length) return messages.join(". ");
   }
@@ -50,10 +63,17 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   try {
     response = await fetch(API_URL + path, {
       ...init,
-      headers: { "Content-Type": "application/json", ...authHeaders(), ...(init.headers || {}) },
+      headers: {
+        "Content-Type": "application/json",
+        ...authHeaders(),
+        ...(init.headers || {}),
+      },
     });
   } catch {
-    throw new ApiError("Нет соединения с сервером. Проверьте интернет и попробуйте снова.", 0);
+    throw new ApiError(
+      "Нет соединения с сервером. Проверьте интернет и попробуйте снова.",
+      0,
+    );
   }
   if (!response.ok) {
     let message = "Не удалось выполнить запрос";
@@ -71,16 +91,37 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 
 export const api = {
   me: () => request<Profile>("/api/me"),
-  saveProfile: (payload: Profile) => request<Profile>("/api/me", { method: "PUT", body: JSON.stringify(payload) }),
+  saveProfile: (payload: Profile) =>
+    request<Profile>("/api/me", {
+      method: "PUT",
+      body: JSON.stringify(payload),
+    }),
   games: (filters: GameFilters = {}, offset = 0, limit = PAGE_SIZE) =>
     request<Game[]>(
       "/api/games" +
-        buildQuery({ city: filters.city?.trim(), game_type: filters.type, club_id: filters.clubId, limit, offset }),
+        buildQuery({
+          city: filters.city?.trim(),
+          game_type: filters.type,
+          club_id: filters.clubId,
+          limit,
+          offset,
+        }),
     ),
   game: (id: number) => request<Game>("/api/games/" + id),
-  createGame: (payload: NewGame) => request<Game>("/api/games", { method: "POST", body: JSON.stringify(payload) }),
-  join: (id: number) => request<{ status: string }>("/api/games/" + id + "/registrations", { method: "POST" }),
-  leave: (id: number) => request<{ status: string }>("/api/games/" + id + "/registrations", { method: "DELETE" }),
+  createGame: (payload: NewGame) =>
+    request<Game>("/api/games", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  join: (id: number) =>
+    request<{ status: string }>("/api/games/" + id + "/registrations", {
+      method: "POST",
+    }),
+  leave: (id: number) =>
+    request<{ status: string }>("/api/games/" + id + "/registrations", {
+      method: "DELETE",
+    }),
   clubs: () => request<Club[]>("/api/clubs"),
-  users: (city = "") => request<PublicUser[]>("/api/users" + buildQuery({ city: city.trim() })),
+  users: (city = "") =>
+    request<PublicUser[]>("/api/users" + buildQuery({ city: city.trim() })),
 };

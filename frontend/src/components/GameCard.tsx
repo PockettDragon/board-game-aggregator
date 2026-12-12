@@ -11,7 +11,9 @@ export function GameCard({ game, click }: { game: Game; click: () => void }) {
       </div>
       <div className="game-card-body">
         <div className="card-topline">
-          <span className="game-type">{isRpg ? "Настольная ролевая" : "Настольная игра"}</span>
+          <span className="game-type">
+            {isRpg ? "Настольная ролевая" : "Настольная игра"}
+          </span>
           <span className="game-price">{priceLabel(game.price)}</span>
         </div>
         <h3>{game.title}</h3>

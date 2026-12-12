@@ -43,14 +43,20 @@ export function GamesTab({
         text="Выбирай событие и присоединяйся к игрокам."
       />
       <div className="filter-row">
-        <input value={city} onChange={(e) => onCity(e.target.value)} placeholder="Город" />
+        <input
+          value={city}
+          onChange={(e) => onCity(e.target.value)}
+          placeholder="Город"
+        />
         <select value={kind} onChange={(e) => onKind(e.target.value)}>
           <option value="">Все игры</option>
           <option value="board">Настольные</option>
           <option value="rpg">НРИ</option>
         </select>
       </div>
-      <div className="list-meta">{loading ? "Загружаем…" : `Показано событий: ${games.length}`}</div>
+      <div className="list-meta">
+        {loading ? "Загружаем…" : `Показано событий: ${games.length}`}
+      </div>
       {clubFilterActive && (
         <button className="text-button" onClick={onResetClub}>
           Показать все игры ×
@@ -70,7 +76,11 @@ export function GamesTab({
         )}
       </div>
       {hasMore && (
-        <button className="outline-button full-button" disabled={loading} onClick={onLoadMore}>
+        <button
+          className="outline-button full-button"
+          disabled={loading}
+          onClick={onLoadMore}
+        >
           Показать ещё
         </button>
       )}

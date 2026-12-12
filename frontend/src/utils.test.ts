@@ -19,7 +19,9 @@ describe("utils", () => {
   });
 
   it("extracts an error message with a fallback", () => {
-    expect(errorMessage(new Error("Свободных мест больше нет"), "x")).toBe("Свободных мест больше нет");
+    expect(errorMessage(new Error("Свободных мест больше нет"), "x")).toBe(
+      "Свободных мест больше нет",
+    );
     expect(errorMessage("строка", "Не удалось")).toBe("Не удалось");
   });
 });

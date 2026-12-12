@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import { api, ApiError, PAGE_SIZE } from "./api";
 import { Intro } from "./components/Basics";
 import { CreateGameModal } from "./components/CreateGameModal";
@@ -98,12 +104,16 @@ export default function App() {
       const requestId = ++latestRequest.current;
       setGamesLoading(true);
       try {
-        const page = await api.games({ city: debouncedCity, type: kind, clubId: clubFilter }, offset);
+        const page = await api.games(
+          { city: debouncedCity, type: kind, clubId: clubFilter },
+          offset,
+        );
         if (requestId !== latestRequest.current) return;
         setGames((previous) => (offset === 0 ? page : [...previous, ...page]));
         setHasMore(page.length === PAGE_SIZE);
       } catch (error) {
-        if (requestId === latestRequest.current) handleError(error, "Не удалось загрузить игры");
+        if (requestId === latestRequest.current)
+          handleError(error, "Не удалось загрузить игры");
       } finally {
         if (requestId === latestRequest.current) setGamesLoading(false);
       }
@@ -122,7 +132,8 @@ export default function App() {
   }, [notice]);
 
   function applyGameUpdate(updated: Game) {
-    const replace = (list: Game[]) => list.map((game) => (game.id === updated.id ? updated : game));
+    const replace = (list: Game[]) =>
+      list.map((game) => (game.id === updated.id ? updated : game));
     setGames(replace);
     setUpcoming(replace);
     setSelected((current) => (current?.id === updated.id ? updated : current));
@@ -143,7 +154,10 @@ export default function App() {
       if (game.is_registered) await api.leave(game.id);
       else await api.join(game.id);
       applyGameUpdate(await api.game(game.id));
-      setNotice({ kind: "success", text: game.is_registered ? "Запись отменена" : "Вы записаны на игру" });
+      setNotice({
+        kind: "success",
+        text: game.is_registered ? "Запись отменена" : "Вы записаны на игру",
+      });
     } catch (error) {
       handleError(error, "Не удалось изменить запись");
       // Состояние игры могло измениться (кто-то занял последнее место) — обновим карточку.
@@ -234,7 +248,11 @@ export default function App() {
             <button className="back-button" onClick={() => setSelected(null)}>
               ← Назад к играм
             </button>
-            <GameDetail game={selected} busy={busy} onJoin={() => void toggleRegistration(selected)} />
+            <GameDetail
+              game={selected}
+              busy={busy}
+              onJoin={() => void toggleRegistration(selected)}
+            />
           </section>
         ) : (
           <>
@@ -264,7 +282,9 @@ export default function App() {
                 onCreate={() => setCreateOpen(true)}
               />
             )}
-            {tab === "clubs" && <ClubsTab clubs={clubs} onViewGames={showClubGames} />}
+            {tab === "clubs" && (
+              <ClubsTab clubs={clubs} onViewGames={showClubGames} />
+            )}
             {tab === "profile" && (
               <section>
                 <Intro
@@ -293,7 +313,9 @@ export default function App() {
         {NAV.map((item) => (
           <button
             key={item.id}
-            className={tab === item.id && !selected ? "nav-item active" : "nav-item"}
+            className={
+              tab === item.id && !selected ? "nav-item active" : "nav-item"
+            }
             onClick={() => goTo(item.id)}
           >
             <span className="nav-icon">{item.icon}</span>

@@ -19,7 +19,8 @@ export function CreateGameModal({
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const text = (name: string, fallback = "") => String(form.get(name) || fallback);
+    const text = (name: string, fallback = "") =>
+      String(form.get(name) || fallback);
     onSubmit({
       title: text("title"),
       description: text("description"),
@@ -39,7 +40,12 @@ export function CreateGameModal({
       <form className="stack-form" onSubmit={handleSubmit}>
         <label>
           Название
-          <input name="title" required minLength={2} placeholder="Например, вечер настольных игр" />
+          <input
+            name="title"
+            required
+            minLength={2}
+            placeholder="Например, вечер настольных игр"
+          />
         </label>
         <label>
           Тип игры
@@ -50,30 +56,61 @@ export function CreateGameModal({
         </label>
         <label>
           Описание
-          <textarea name="description" rows={3} placeholder="Что ждёт участников?" />
+          <textarea
+            name="description"
+            rows={3}
+            placeholder="Что ждёт участников?"
+          />
         </label>
         <label>
           Дата и время
-          <input name="starts_at" type="datetime-local" required min={dateInput(0)} defaultValue={dateInput(2)} />
+          <input
+            name="starts_at"
+            type="datetime-local"
+            required
+            min={dateInput(0)}
+            defaultValue={dateInput(2)}
+          />
         </label>
         <div className="two-fields">
           <label>
             Город
-            <input name="city" required defaultValue={defaultCity || "Москва"} />
+            <input
+              name="city"
+              required
+              defaultValue={defaultCity || "Москва"}
+            />
           </label>
           <label>
             Макс. игроков
-            <input name="max_players" type="number" min="2" max="50" defaultValue="4" required />
+            <input
+              name="max_players"
+              type="number"
+              min="2"
+              max="50"
+              defaultValue="4"
+              required
+            />
           </label>
         </div>
         <label>
           Место проведения
-          <input name="venue" required placeholder="Адрес или название площадки" />
+          <input
+            name="venue"
+            required
+            placeholder="Адрес или название площадки"
+          />
         </label>
         <div className="two-fields">
           <label>
             Стоимость, ₽
-            <input name="price" type="number" min="0" max="100000" defaultValue="0" />
+            <input
+              name="price"
+              type="number"
+              min="0"
+              max="100000"
+              defaultValue="0"
+            />
           </label>
           <label>
             Опыт
