@@ -12,7 +12,12 @@ vi.mock("@twa-dev/sdk", () => ({ default: { initData: "", close: vi.fn() } }));
 describe("GameCard", () => {
   it("shows title, price and participants", () => {
     const click = vi.fn();
-    render(<GameCard game={makeGame({ price: 300, participants_count: 2, max_players: 5 })} click={click} />);
+    render(
+      <GameCard
+        game={makeGame({ price: 300, participants_count: 2, max_players: 5 })}
+        click={click}
+      />,
+    );
     expect(screen.getByText("Вечер Каркассона")).toBeInTheDocument();
     expect(screen.getByText(/300/)).toBeInTheDocument();
     expect(screen.getByText(/2\/5 игроков/)).toBeInTheDocument();
@@ -30,13 +35,29 @@ describe("GameDetail", () => {
   });
 
   it("lets a registered player cancel", () => {
-    render(<GameDetail game={makeGame({ is_registered: true })} busy={false} onJoin={() => undefined} />);
-    expect(screen.getByRole("button", { name: "Отменить запись" })).toBeEnabled();
+    render(
+      <GameDetail
+        game={makeGame({ is_registered: true })}
+        busy={false}
+        onJoin={() => undefined}
+      />,
+    );
+    expect(
+      screen.getByRole("button", { name: "Отменить запись" }),
+    ).toBeEnabled();
   });
 
   it("disables sign-up when the game is full", () => {
-    render(<GameDetail game={makeGame({ available_places: 0 })} busy={false} onJoin={() => undefined} />);
-    expect(screen.getByRole("button", { name: "Нет свободных мест" })).toBeDisabled();
+    render(
+      <GameDetail
+        game={makeGame({ available_places: 0 })}
+        busy={false}
+        onJoin={() => undefined}
+      />,
+    );
+    expect(
+      screen.getByRole("button", { name: "Нет свободных мест" }),
+    ).toBeDisabled();
   });
 
   it("disables the button while busy", () => {
@@ -48,8 +69,17 @@ describe("GameDetail", () => {
 describe("ProfileForm", () => {
   it("reports the discoverable checkbox, which is off by default", () => {
     const onChange = vi.fn();
-    render(<ProfileForm profile={makeProfile()} busy={false} onChange={onChange} onSubmit={vi.fn()} />);
-    const checkbox = screen.getByRole("checkbox", { name: /Показывать меня в поиске игроков/ });
+    render(
+      <ProfileForm
+        profile={makeProfile()}
+        busy={false}
+        onChange={onChange}
+        onSubmit={vi.fn()}
+      />,
+    );
+    const checkbox = screen.getByRole("checkbox", {
+      name: /Показывать меня в поиске игроков/,
+    });
     expect(checkbox).not.toBeChecked();
     fireEvent.click(checkbox);
     expect(onChange).toHaveBeenCalledWith("discoverable", true);
@@ -57,11 +87,21 @@ describe("ProfileForm", () => {
 
   it("shows master fields only for the master role", () => {
     const { rerender } = render(
-      <ProfileForm profile={makeProfile()} busy={false} onChange={vi.fn()} onSubmit={vi.fn()} />,
+      <ProfileForm
+        profile={makeProfile()}
+        busy={false}
+        onChange={vi.fn()}
+        onSubmit={vi.fn()}
+      />,
     );
     expect(screen.queryByText("Специализация мастера")).not.toBeInTheDocument();
     rerender(
-      <ProfileForm profile={makeProfile({ role: "master" })} busy={false} onChange={vi.fn()} onSubmit={vi.fn()} />,
+      <ProfileForm
+        profile={makeProfile({ role: "master" })}
+        busy={false}
+        onChange={vi.fn()}
+        onSubmit={vi.fn()}
+      />,
     );
     expect(screen.getByText("Специализация мастера")).toBeInTheDocument();
   });
@@ -77,19 +117,30 @@ describe("ClubCard", () => {
     contacts: "",
     website: "",
     games: ["НРИ"],
+    pilot_approved: true,
     upcoming_games_count: 2,
   };
 
   it("links to the club events", () => {
     const onViewGames = vi.fn();
     render(<ClubCard club={club} index={0} onViewGames={onViewGames} />);
-    fireEvent.click(screen.getByRole("button", { name: /Мероприятия клуба \(2\)/ }));
+    fireEvent.click(
+      screen.getByRole("button", { name: /Мероприятия клуба \(2\)/ }),
+    );
     expect(onViewGames).toHaveBeenCalledOnce();
   });
 
   it("says when there are no events", () => {
-    render(<ClubCard club={{ ...club, upcoming_games_count: 0 }} index={1} onViewGames={vi.fn()} />);
-    expect(screen.getByText("Пока нет опубликованных мероприятий")).toBeInTheDocument();
+    render(
+      <ClubCard
+        club={{ ...club, upcoming_games_count: 0 }}
+        index={1}
+        onViewGames={vi.fn()}
+      />,
+    );
+    expect(
+      screen.getByText("Пока нет опубликованных мероприятий"),
+    ).toBeInTheDocument();
   });
 });
 

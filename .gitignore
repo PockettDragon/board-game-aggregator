@@ -10,7 +10,13 @@ venv/
 node_modules/
 frontend/dist/
 frontend/.vite/
+*.tsbuildinfo
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+
+.env.local
+.env.*.local
+*.age
+*.age.part

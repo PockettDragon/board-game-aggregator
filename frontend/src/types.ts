@@ -11,10 +11,28 @@ export interface Profile {
   master_specialization: string;
   master_bio: string;
   discoverable: boolean;
+  organizer_contact: string;
+  can_publish: boolean;
+  blocked: boolean;
+  player_search_enabled: boolean;
+  rules_version: string | null;
+  consent_version: string | null;
 }
+
+export type GameStatus = "published" | "cancelled" | "completed";
+export type RegistrationStatus =
+  "registered" | "cancelled" | "attended" | "no_show";
 
 export interface Game {
   id: number;
+  cancellation_reason: string;
+  entrance: string;
+  price_details: string;
+  duration_minutes: number | null;
+  language: string;
+  rpg_system: string;
+  participation_rules: string;
+  solo_welcome: boolean;
   title: string;
   description: string;
   game_type: "board" | "rpg";
@@ -27,9 +45,12 @@ export interface Game {
   price: number;
   experience: string;
   organizer_name: string;
+  organizer_contact: string;
   organizer_id: number;
   club_id: number | null;
   is_registered: boolean;
+  status: GameStatus;
+  registration_status: RegistrationStatus | null;
 }
 
 export interface Club {
@@ -42,17 +63,14 @@ export interface Club {
   website: string;
   games: string[];
   upcoming_games_count: number;
+  pilot_approved: boolean;
 }
 
 export interface PublicUser {
-  id: number;
   display_name: string;
   city: string;
-  interests: string[];
   experience: string;
   role: Role;
-  master_specialization: string;
-  master_bio: string;
 }
 
 export interface GameFilters {
@@ -63,5 +81,28 @@ export interface GameFilters {
 
 export type NewGame = Pick<
   Game,
-  "title" | "description" | "game_type" | "starts_at" | "city" | "venue" | "max_players" | "price" | "experience"
+  | "entrance"
+  | "price_details"
+  | "duration_minutes"
+  | "language"
+  | "rpg_system"
+  | "participation_rules"
+  | "solo_welcome"
+  | "title"
+  | "description"
+  | "game_type"
+  | "starts_at"
+  | "city"
+  | "venue"
+  | "max_players"
+  | "price"
+  | "experience"
 > & { club_id: number | null };
+
+export type MyGamesScope = "registered" | "organized";
+export type Attendance = "attended" | "no_show";
+export interface Participant {
+  user_id: number;
+  display_name: string;
+  status: RegistrationStatus;
+}
